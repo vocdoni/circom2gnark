@@ -14,8 +14,8 @@ import (
 )
 
 // ExportWitnessToSolidityInputs exports the public witness to a JSON file for Solidity.
-func ExportWitnessToSolidityInputs(w witness.Witness, circuitAssignments frontend.Circuit, jsonOutputFilePath string) error {
-	schema, err := frontend.NewSchema(circuitAssignments)
+func ExportWitnessToSolidityInputs(w witness.Witness, circuitAssignments frontend.Circuit, field *big.Int, jsonOutputFilePath string) error {
+	schema, err := frontend.NewSchema(field, circuitAssignments)
 	if err != nil {
 		return fmt.Errorf("failed to create schema: %w", err)
 	}
@@ -38,8 +38,6 @@ func ExportWitnessToSolidityInputs(w witness.Witness, circuitAssignments fronten
 	}
 	return nil
 }
-
-//////////////////////
 
 var (
 	groth16CommitmentProofABI, _ = abi.NewType("tuple", "Groth16CommitmentProof", []abi.ArgumentMarshaling{
